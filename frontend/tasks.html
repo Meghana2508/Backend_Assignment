@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Dashboard</title>
+</head>
+<body>
+
+<h2>Task Dashboard</h2>
+
+<input type="text" id="title" placeholder="Task Title"><br><br>
+
+<input type="text" id="description" placeholder="Description"><br><br>
+
+<button onclick="createTask()">Create Task</button>
+<button onclick="getTasks()">View Tasks</button>
+
+<h3>Tasks</h3>
+<div id="tasks"></div>
+
+<script>
+
+async function createTask() {
+
+    const token = localStorage.getItem("access_token");
+
+    const response = await fetch("http://127.0.0.1:8000/tasks/tasks/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            title: document.getElementById("title").value,
+            description: document.getElementById("description").value
+        })
+    });
+
+    const data = await response.json();
+
+    alert("Task Created Successfully!");
+
+    document.getElementById("title").value = "";
+    document.getElementById("description").value = "";
+}
+
+async function getTasks() {
+
+    const token = localStorage.getItem("access_token");
+
+    const response = await fetch("http://127.0.0.1:8000/tasks/tasks/", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await response.json();
+
+    document.getElementById("tasks").innerHTML =
+        "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+}
+
+</script>
+
+</body>
+</html>
